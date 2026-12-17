@@ -5,7 +5,7 @@
 - **Date:** 26/09/2026
 - **Objective:** Start the WiFiChallenge Lab VM
 
----
+
 
 ## Reconnaissance
 
@@ -19,7 +19,7 @@ sudo ls /root
 
 Several files and shell scripts can be seen. The document we are interested in is flag.txt, which contains the flag for this challenge.
 
----
+
 
 ## Exploitation
 
@@ -29,7 +29,7 @@ Commands:
 sudo cat /root/flag.txt
 ```
 
----
+
 
 # EAC-1-01. Canal AP wifi-global
 
@@ -42,7 +42,7 @@ sudo cat /root/flag.txt
 - **Channel:** `<CHANNEL>`
 - **Encryption:** WPA2
 
----
+
 
 ## Reconnaissance
 
@@ -58,7 +58,7 @@ sudo airodump-ng wlan0mon -w ~/wifi/scan --manufacturer --wps --band abg
 
 With the commands used, in order, the first one enables monitor mode on the wireless interface wlan0, and with the next one you start scanning the interface to detect access points with their respective information.
 
----
+
 
 ## Enumeration
 
@@ -88,7 +88,7 @@ What was discovered:
 
 The one we are interested in, wifi-global, works on CH `<CHANNEL>`.
 
----
+
 
 # EAC-1-02. MAC client wifi-IT
 
@@ -101,7 +101,7 @@ The one we are interested in, wifi-global, works on CH `<CHANNEL>`.
 - **Channel:** 11
 - **Encryption:** WPA3
 
----
+
 
 ## Reconnaissance
 
@@ -117,7 +117,7 @@ sudo airodump-ng wlan0mon -w ~/wifi/scanch11 --manufacturer --wps -c11
 
 The wifi-IT network operates on CH 11 with BSSID F0:9F:C2:1A:CA:25.
 
----
+
 
 ## Enumeration
 
@@ -125,7 +125,7 @@ What was discovered:
 
 By matching the BSSID F0:9F:C2:1A:CA:25 in the clients table, we see that the MAC address of the device connected to the wifi-IT network is `<CLIENT_MAC>`.
 
----
+
 
 # EAC-1-03. Prove 78:C1:A7:BF:72:46
 
@@ -138,7 +138,7 @@ By matching the BSSID F0:9F:C2:1A:CA:25 in the clients table, we see that the MA
 - **Channel:** unknown
 - **Encryption:** unknown
 
----
+
 
 ## Reconnaissance
 
@@ -152,7 +152,7 @@ sudo airodump-ng wlan0mon -w scam --manufacturer --wps --band abg
 
 In this case there is no association with any BSSID. The "probe" is a frame that a WiFi device sends to search for access points. In this case, the station asks whether there is a network called `<PROBED_SSID>` and another one called Jason.
 
----
+
 
 ## Enumeration
 
@@ -162,7 +162,7 @@ The station 78:C1:A7:BF:72:46 is looking for the following networks:
 - `<PROBED_SSID>`
 - Jason
 
----
+
 
 # EAC-1-04. ESSID oculto
 
@@ -175,7 +175,7 @@ The station 78:C1:A7:BF:72:46 is looking for the following networks:
 - **Channel:** 11
 - **Encryption:** OPN
 
----
+
 
 ## Reconnaissance
 
@@ -189,7 +189,7 @@ sudo find / -type f -iname '*rockyou*' 2>/dev/null
 
 We found the dictionary at /root/rockyou-top100000.txt
 
----
+
 
 ## Exploitation
 
@@ -224,7 +224,7 @@ Probe Response from target AP with SSID <HIDDEN_SSID>
 
 The Probe Response of the given MAC is the SSID `<HIDDEN_SSID>`.
 
----
+
 
 ## Tips
 
@@ -232,7 +232,7 @@ The Probe Response of the given MAC is the SSID `<HIDDEN_SSID>`.
 
 The rockyou dictionary file was located in /root instead of /usr/share/wordlists as usual.
 
----
+
 
 # EAC-1-05. Flag AP hidden
 
@@ -245,7 +245,7 @@ The rockyou dictionary file was located in /root instead of /usr/share/wordlists
 - **Channel:** 11
 - **Encryption:** OPN
 
----
+
 
 ## Exploitation
 
@@ -276,7 +276,7 @@ sudo dhclient wlan2 -v
 
 The IP is 192.168.16.1. We access it through the browser and try admin/admin.
 
----
+
 
 # EAC-1-06. Flag AP wifi-guest
 
@@ -289,7 +289,7 @@ The IP is 192.168.16.1. We access it through the browser and try admin/admin.
 - **Channel:** 6
 - **Encryption:** OPN
 
----
+
 
 ## Reconnaissance
 
@@ -310,7 +310,7 @@ We obtain the following information about the wifi-guest network:
 - **Channel:** 6
 - **Encryption:** OPN
 
----
+
 
 ## Enumeration
 
@@ -321,7 +321,7 @@ What was discovered:
 
 ![](images/challenge06.1.png)
 
----
+
 
 ## Exploitation
 
@@ -372,14 +372,14 @@ sudo dhclient -v wlan2
 
 ![](images/challenge06.2.png)
 
----
+
 ## Tips
 
 ## Errors or blockers:
 
 The login page for authorised clients did not appear. I restarted the VM and, when repeating the steps, it worked.
 
----
+
 
 # EAC-1-07. Flag AP wifi-old
 
@@ -392,7 +392,7 @@ The login page for authorised clients did not appear. I restarted the VM and, wh
 - **Channel:** 3
 - **Encryption:** WEP
 
----
+
 
 ## Reconnaissance
 
@@ -406,7 +406,7 @@ sudo airodump-ng wlan0mon -w scan --manufacturer --wps --band abg
 
 We need to keep the BSSID "F0:9F:C2:71:22:11" and the channel CH "3" to carry out the exploitation.
 
----
+
 
 ## Exploitation
 
@@ -452,7 +452,7 @@ Commands:
 
 ![](images/challenge07.2.png)
 
----
+
 
 ## Tips
 
@@ -460,7 +460,7 @@ Commands:
 
 Keep in mind that the KEY parameter must be written in the wep file without the ":" separators for it to work.
 
----
+
 
 # EAC-1-08. Password AP wifi-mobile
 
@@ -473,7 +473,7 @@ Keep in mind that the KEY parameter must be written in the wep file without the 
 - **Channel:** 6
 - **Encryption:** WPA2
 
----
+
 
 ## Reconnaissance
 
@@ -487,7 +487,7 @@ sudo airodump-ng wlan0mon -w scan --manufacturer --wps --band abg
 
 We need to keep the BSSID "F0:9F:C2:71:22:12" and the channel CH "6" to carry out the exploitation.
 
----
+
 
 ## Exploitation
 
@@ -512,7 +512,7 @@ Commands:
 
 ![](images/challenge08.png)
 
----
+
 
 # EAC-1-09. IP web server wifi-mobile
 
@@ -525,7 +525,7 @@ Commands:
 - **Channel:** 6
 - **Encryption:** WPA2
 
----
+
 
 ## Exploitation
 
@@ -547,7 +547,7 @@ Commands:
 
 ![](images/challenge09.png)
 
----
+
 
 # EAC-1-10. Flag server wifi-mobile
 
@@ -560,7 +560,7 @@ Commands:
 - **Channel:** 6
 - **Encryption:** WPA2
 
----
+
 
 ## Exploitation
 
@@ -603,7 +603,7 @@ PHPSESSID=`<COOKIE_VALUE>`
 
 ![](images/challenge10.1.png)
 
----
+
 
 ## Tips
 
@@ -613,7 +613,7 @@ I did not know how to modify cookies in Mozilla Firefox; it was simply a matter 
 
 ![](images/challenge10.3.png)
 
----
+
 
 # EAC-1-11. Flag 192.168.2.7 wifi-mobile
 
@@ -626,7 +626,7 @@ I did not know how to modify cookies in Mozilla Firefox; it was simply a matter 
 - **Channel:** 6
 - **Encryption:** WPA2
 
----
+
 
 ## Exploitation
 
@@ -652,7 +652,7 @@ Commands:
 
 ![](images/challenge11.png)
 
----
+
 
 # EAC-1-12. Contrasenya wifi-offices
 
@@ -665,7 +665,7 @@ Commands:
 - **Channel:** unknown
 - **Encryption:** unknown
 
----
+
 
 ## Exploitation
 
@@ -701,7 +701,7 @@ sudo hashcat -a 0 -m 22000 hostapd.hccapx /root/rockyou-top100000.txt --force
 
 ![](images/challenge12.1.png)
 
----
+
 
 ## Tips
 
@@ -715,7 +715,7 @@ I read the hint because it was not working for me; I was getting the message "No
 
 After deleting the first column I got the same message. What fixed it was adding the value 22000 to the command to select the WPA/WPA2 format.
 
----
+
 
 # EAC-1-13. Flag web AP wifi-management
 
@@ -728,7 +728,7 @@ After deleting the first column I got the same message. What fixed it was adding
 - **Channel:** 11
 - **Encryption:** WPA3
 
----
+
 
 ## Reconnaissance
 
@@ -744,7 +744,7 @@ We will need to see the BSSID of the wifi-management network for a later command
 
 F0:9F:C2:11:0A:24
 
----
+
 
 ## Exploitation
 
@@ -788,7 +788,7 @@ Obtaining the flag:
 
 ![](images/challenge13.3.png)
 
----
+
 
 ## Tips
 
@@ -796,7 +796,7 @@ Obtaining the flag:
 
 I am not sure if I did it right. The tools folder could not be accessed with sudo or in any other way, so I used sudo su.
 
----
+
 
 # EAC-1-14. Flag AP wifi-IT
 
@@ -809,7 +809,7 @@ I am not sure if I did it right. The tools folder could not be accessed with sud
 - **Channel:** 11
 - **Encryption:** WPA3
 
----
+
 
 ## Reconnaissance
 
@@ -823,7 +823,7 @@ sudo airodump-ng wlan0mon -w ~/wifi/scan --manufacturer --wps --band abg
 
 We extract the BSSID F0:9F:C2:1A:CA:25, which we will need later.
 
----
+
 
 ## Exploitation
 
@@ -896,7 +896,7 @@ Obtaining the flag:
 
 The hint for the network configuration file is incorrect in the ieee80211w field: it is 1, not 2.
 
----
+
 
 # EAC-2-15. Domini wifi-regional
 
@@ -909,7 +909,7 @@ The hint for the network configuration file is incorrect in the ieee80211w field
 - **Channel:** 44
 - **Encryption:** WPA2
 
----
+
 
 ## Reconnaissance
 
@@ -925,7 +925,7 @@ We filter by "eap" to find the frames with this protocol. This way we verify tha
 
 ![](images/challenge15.1.png)
 
----
+
 
 ## Enumeration
 
@@ -959,7 +959,7 @@ Result:
 
 We see that the domain of the wifi-regional network is `<DOMAIN>`.
 
----
+
 
 ## Tips
 
@@ -969,7 +969,7 @@ During several airodump-ng scans the "eap" filters did not appear. After leaving
 
 Afterwards I had to run the wifi_db.py tool several times because sometimes it took the information from the .cap file in parts or incompletely, and during the analysis with sqlitebrowser a lot of information was missing that did appear in Wireshark.
 
----
+
 
 # EAC-2-16. Email of Certificate
 
@@ -982,7 +982,7 @@ Afterwards I had to run the wifi_db.py tool several times because sometimes it t
 - **Channel:** 44
 - **Encryption:** WPA2
 
----
+
 
 ## Reconnaissance
 
@@ -1002,7 +1002,7 @@ All the certificates contain a lot of information; we have to look in the "email
 
 In this case the address is `<EMAIL_ADDRESS>`.
 
----
+
 
 # EAC-2-17. EAP method supported
 
@@ -1015,7 +1015,7 @@ In this case the address is `<EMAIL_ADDRESS>`.
 - **Channel:** 44
 - **Encryption:** WPA2
 
----
+
 
 ## Reconnaissance
 
@@ -1027,7 +1027,7 @@ In this case the address is `<EMAIL_ADDRESS>`.
 
 In challenge 15 you can see the EAP protocol, which is `<EAP_METHOD>`.
 
----
+
 
 # EAC-2-18. Juan's Flag on wifi-corp
 
@@ -1041,7 +1041,7 @@ In challenge 15 you can see the EAP protocol, which is `<EAP_METHOD>`.
 - **Channel:** 44
 - **Encryption:** WPA 2
 
----
+
 
 ## Reconnaissance
 
@@ -1055,7 +1055,7 @@ sudo airodump-ng wlan0mon -w ~/wifi/scan --manufacturer --wps --band abg
 
 We obtain the information of the wifi-corp network.
 
----
+
 
 ## Exploitation
 
@@ -1130,7 +1130,7 @@ Password: `<PASSWORD>`
 
 ![](images/challenge18.3.png)
 
----
+
 
 ## Tips
 
@@ -1138,7 +1138,7 @@ Password: `<PASSWORD>`
 
 While trying to get the clients to connect to the Rogue AP, they did not do so because it was communicating on channel 1 instead of 44. This is fixed by adding the --channel 44 parameter to the eaphammer command.
 
----
+
 
 # EAC-2-19 CONTOSO\test flag wifi-corp
 
@@ -1152,7 +1152,7 @@ While trying to get the clients to connect to the Rogue AP, they did not do so b
 - **Channel:** 44
 - **Encryption:** WPA 2
 
----
+
 
 ## Exploitation
 
@@ -1198,7 +1198,7 @@ Obtaining the flag:
 
 ![](images/challenge19.png)
 
----
+
 
 # EAC-2-20. Flag user wifi-corp
 
@@ -1212,7 +1212,7 @@ Obtaining the flag:
 - **Channel:** 44
 - **Encryption:** WPA 2
 
----
+
 
 ## Exploitation
 
@@ -1259,7 +1259,7 @@ Obtaining the flag:
 
 ![](images/challenge20.png)
 
----
+
 
 # EAC-2-21. Flag wifi-regional-tablets
 
@@ -1272,7 +1272,7 @@ Obtaining the flag:
 - **Channel:** 44
 - **Encryption:** WPA2
 
----
+
 
 ## Reconnaissance
 
@@ -1286,7 +1286,7 @@ sudo airodump-ng wlan0mon -w ~/wifi/scan21 -c 44 --wps
 
 ![](images/challenge21.1.png)
 
----
+
 
 ## Enumeration
 
@@ -1296,7 +1296,7 @@ What was discovered:
 	- 64:32:A8:BD:64:54
 	- 64:32:A8:A9:DE:55
 
----
+
 
 ## Exploitation
 
@@ -1346,7 +1346,7 @@ Obtaining the flag:
 
 ![](images/challenge21.2.png)
 
----
+
 
 ## Tips
 
@@ -1354,7 +1354,7 @@ Obtaining the flag:
 
 The client 64:32:A8:A9:DE:55 worked; with 64:32:A8:BD:64:54 it did not.
 
----
+
 
 # EAC-2-22. Flag wifi-regional
 
@@ -1367,7 +1367,7 @@ The client 64:32:A8:A9:DE:55 worked; with 64:32:A8:BD:64:54 it did not.
 - **Channel:** 44
 - **Encryption:** WPA2
 
----
+
 
 ## Reconnaissance
 
@@ -1381,7 +1381,7 @@ sudo airodump-ng wlan0mon -w wifi/scan22 -c 44 --wps
 
 ![](images/challenge22.1.png)
 
----
+
 
 ## Exploitation
 
@@ -1445,7 +1445,7 @@ Obtaining the flag:
 
 ![](images/challenge22.2.png)
 
----
+
 
 ## Tips
 
@@ -1453,7 +1453,7 @@ Obtaining the flag:
 
 I had got stuck because I did not really understand the role of each Rogue AP, nor why the client they were trying to deauthenticate was the wifi-regional-tablets one and not the wifi-regional one. I had been trying to get the wifi-regional client to connect, but it never managed to connect because it did not accept the Rogue AP certificate.
 
----
+
 
 # EAC-2-23. Password RogueAP
 
@@ -1466,7 +1466,7 @@ I had got stuck because I did not really understand the role of each Rogue AP, n
 - **Channel:** 44
 - **Encryption:** WPA2
 
----
+
 
 ## Reconnaissance
 
@@ -1480,7 +1480,7 @@ sudo airodump-ng wlan0mon -w ~/wifi/scan22 -c 44 --wps
 
 ![](images/challenge23.1.png)
 
----
+
 
 ## Exploitation
 
@@ -1502,7 +1502,7 @@ sudo aireplay-ng -0 0 wlan0mon -a F0:9F:C2:71:22:17 -c 64:32:A8:BC:53:51
 
 ![](images/challenge23.2.png)
 
----
+
 
 # EAC-2-24. Flag wifi-regional after
 
@@ -1515,7 +1515,7 @@ sudo aireplay-ng -0 0 wlan0mon -a F0:9F:C2:71:22:17 -c 64:32:A8:BC:53:51
 - **Channel:** 44
 - **Encryption:** WPA2
 
----
+
 
 ## Reconnaissance
 
@@ -1529,7 +1529,7 @@ sudo airodump-ng wlan0mon -w ~/wifi/scan22 -c 44 --wps
 
 ![](images/challenge24.1.png)
 
----
+
 
 ## Exploitation
 
@@ -1558,7 +1558,7 @@ Downloading the certificates:
 
 ![](images/challenge24.4.png)
 
----
+
 
 # EAC-2-25. Flag Administrator wifi-corp
 
@@ -1572,7 +1572,7 @@ Downloading the certificates:
 - **Channel:** 44
 - **Encryption:** WPA2
 
----
+
 
 ## Reconnaissance
 
@@ -1586,7 +1586,7 @@ sudo airodump-ng wlan0mon -w ~/wifi/scan22 -c 44 --wps
 
 ![](images/challenge25.1.png)
 
----
+
 
 ## Exploitation
 
@@ -1646,7 +1646,7 @@ Obtaining the flag:
 
 ![](images/challenge25.4.png)
 
----
+
 
 # EAC-2-26. Flag wifi-global
 
@@ -1659,7 +1659,7 @@ Obtaining the flag:
 - **Channel:** 44
 - **Encryption:** WPA2
 
----
+
 
 ## Reconnaissance
 
@@ -1673,7 +1673,7 @@ sudo airodump-ng wlan0mon -w ~/wifi/scan22 -c 44 --wps
 
 ![](images/challenge26.1.png)
 
----
+
 
 ## Exploitation
 
@@ -1727,7 +1727,7 @@ Obtaining the server IP address with dhclient:
 
 ![](images/challenge26.3.png)
 
----
+
 
 ## Tips
 
@@ -1735,7 +1735,7 @@ Obtaining the server IP address with dhclient:
 
 You have to be careful with the file locations, the names and the location from which the commands are run.
 
----
+
 
 # EAC-2-27. MAC Nzyme
 
@@ -1744,7 +1744,7 @@ You have to be careful with the file locations, the names and the location from 
 - **Date:** 10/10/26
 - **Objective:** Find the MAC of the first attacker detected by Nzyme
 
----
+
 
 ## Enumeration
 
