@@ -4,7 +4,7 @@ Step-by-step walkthrough of the 28 challenges of the [WiFiChallenge Lab 2.0](htt
 
 The goal of this repository is to document **how** each challenge is solved: the reconnaissance, the tools, the commands and the reasoning behind each step. It does **not** provide the flags.
 
----
+
 
 ## Disclaimer
 
