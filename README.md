@@ -10,7 +10,7 @@ The goal of this repository is to document **how** each challenge is solved: the
 
 This content is for **educational purposes only**. All the techniques were carried out inside the WiFiChallenge Lab, an isolated and intentionally vulnerable virtual environment. Do not use these techniques against networks or devices you do not own or do not have explicit written permission to test.
 
----
+
 
 ## Repository structure
 
@@ -22,7 +22,7 @@ This content is for **educational purposes only**. All the techniques were carri
 └── tools/                             # One file per tool: description, main parameters and usage examples
 ```
 
----
+
 
 ## Reading notes
 
@@ -43,7 +43,7 @@ This content is for **educational purposes only**. All the techniques were carri
 | `<CHANNEL>`, `<CLIENT_MAC>`, `<PROBED_SSID>`, `<HIDDEN_SSID>` | Answers to the reconnaissance challenges |
 | `<HIDDEN_DIRECTORY>` | Hidden directory on the web server |
 
----
+
 
 ## Challenges
 
@@ -76,7 +76,7 @@ This content is for **educational purposes only**. All the techniques were carri
 - [EAC-2-26. Flag wifi-global](WifiChallenge%202.0%20Walkthrough.md#eac-2-26-flag-wifi-global)
 - [EAC-2-27. MAC Nzyme](WifiChallenge%202.0%20Walkthrough.md#eac-2-27-mac-nzyme)
 
----
+
 
 ## Tools
 
@@ -105,7 +105,7 @@ This content is for **educational purposes only**. All the techniques were carri
 - [wpa_supplicant](tools/wpa_supplicant.md)
 - [wpa_sycophant](tools/wpa_sycophant.md)
 
----
+
 
 ## Credits
 
